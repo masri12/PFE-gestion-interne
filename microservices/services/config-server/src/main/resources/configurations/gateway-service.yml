@@ -56,5 +56,20 @@ spring:
           predicates:
             - Path=/api/v1/Client/**
 
+        - id: projectmanager-integrations
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/v1/Integrations/**
+
+        - id: projectmanager-taches
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/v1/Taches/**
+
+        - id: projectmanager-projects
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/v1/Projects/**
+
 server:
   port: 8222

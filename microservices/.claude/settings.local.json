@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker exec mysql-container *)",
+      "Bash(docker-compose up *)",
+      "Bash(mvn -q package -DskipTests)",
+      "Bash(java -jar services/discovery/target/discovery-0.0.1-SNAPSHOT.jar)",
+      "Bash(echo \"Discovery PID: $!\")",
+      "Bash(curl -s http://localhost:8070/eureka/apps)",
+      "Bash(java -jar services/getaway/target/getaway-0.0.1-SNAPSHOT.jar)",
+      "Bash(echo \"Gateway lancé PID=$!\")",
+      "Bash(java -jar services/client/target/client-0.0.1-SNAPSHOT.jar)",
+      "Bash(echo \"Client lancé PID=$!\")",
+      "Bash(java -jar services/USERS/target/USERS-0.0.1-SNAPSHOT.jar)",
+      "Bash(echo \"Users lancé PID=$!\")",
+      "Bash(java -jar services/notifications/target/notifications-0.0.1-SNAPSHOT.jar)",
+      "Bash(echo \"Notifications lancé PID=$!\")",
+      "Bash(java -jar services/REUNION/target/REUNION-0.0.1-SNAPSHOT.jar)",
+      "Bash(echo \"Reunion lancé PID=$!\")",
+      "Bash(java -jar services/Interventions/target/Interventions-0.0.1-SNAPSHOT.jar)",
+      "Bash(echo \"Interventions lancé PID=$!\")",
+      "Bash(java -jar services/Routine/target/Routine-0.0.1-SNAPSHOT.jar)",
+      "Bash(echo \"Routine lancé PID=$!\")",
+      "Bash(curl -s http://localhost:8090/api/v1/Users)",
+      "Bash(curl -s http://localhost:8010/api/v1/Reunions)",
+      "Bash(curl -s http://localhost:8020/api/v1/Client)",
+      "Bash(curl -s http://localhost:8050/api/v1/Notifications)",
+      "Bash(curl -s http://localhost:8030/api/v1/Interventions)",
+      "Bash(curl -s http://localhost:8060/api/v1/Routines)",
+      "Bash(netstat -ano)",
+      "Bash(grep -v \"^$\")",
+      "Bash(awk '{print $5}')",
+      "PowerShell(netstat *)",
+      "Bash(curl -v http://localhost:8090/api/v1/Users)",
+      "Bash(xargs grep *)"
+    ]
+  }
+}

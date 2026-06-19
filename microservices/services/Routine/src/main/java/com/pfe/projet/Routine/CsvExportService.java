@@ -22,18 +22,19 @@ public class CsvExportService {
         try (CSVWriter writer = new CSVWriter(
                 new OutputStreamWriter(byteArrayOutputStream))){
 
-            writer.writeNext(new String[]{"ID", "Titre", "Description", "Date Début", "Date Fin", "ResponsableID", "Statut"});
+            writer.writeNext(new String[]{"ID", "Nom", "Description", "Date Début", "Date Fin", "Client", "Projet", "Responsable ID", "Statut"});
 
-            for (RoutineResponse routineResponse : routineResponses) {
+            for (RoutineResponse r : routineResponses) {
                 String[] row = {
-                        routineResponse.id().toString(),
-                        routineResponse.nom(),
-                        routineResponse.description(),
-                        routineResponse.dateDebut().toString(),
-                        routineResponse.dateFin().toString(),
-                        routineResponse.userId().toString(),
-                        routineResponse.statut().name(),
-
+                        r.id()        != null ? r.id().toString()              : "",
+                        r.nom()       != null ? r.nom()                        : "",
+                        r.description()!= null ? r.description()               : "",
+                        r.dateDebut() != null ? r.dateDebut().toString()       : "",
+                        r.dateFin()   != null ? r.dateFin().toString()         : "",
+                        r.clientId()  != null ? r.clientId().toString()        : "",
+                        r.projet()    != null ? r.projet()                     : "",
+                        r.userId()    != null ? r.userId().toString()          : "",
+                        r.statut()    != null ? r.statut().name()              : ""
                 };
                 writer.writeNext(row);
             }

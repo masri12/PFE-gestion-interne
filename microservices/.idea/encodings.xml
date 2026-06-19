@@ -23,6 +23,7 @@
     <file url="file://$PROJECT_DIR$/services/members/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/services/notifications/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/services/notifications/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/projectmanager/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/services/reunions/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/services/reunions/src/main/resources" charset="UTF-8" />
   </component>

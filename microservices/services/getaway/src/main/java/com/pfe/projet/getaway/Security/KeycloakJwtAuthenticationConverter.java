@@ -13,6 +13,7 @@ import reactor.core.publisher.Mono;
 
 import java.util.*;
 import java.util.stream.Stream;
+import java.util.HashSet;
 
 import static java.util.stream.Collectors.toSet;
 
@@ -31,17 +32,29 @@ public class KeycloakJwtAuthenticationConverter implements Converter<Jwt, Mono<A
     }
 
     private Collection<? extends GrantedAuthority> extractResourceRoles(Jwt jwt) {
-        Map<String, Object> resourceAccess = jwt.getClaim("resource_access");
+        Set<GrantedAuthority> authorities = new HashSet<>();
 
-        if (resourceAccess == null || !resourceAccess.containsKey("account")) {
-            return Collections.emptySet(); // Handle missing roles
+        // Extract realm roles (MANAGER, RESSOURCES_HUMAINES, RESPONSABLE_TECHNIQUE, Membre_equipe)
+        Map<String, Object> realmAccess = jwt.getClaim("realm_access");
+        if (realmAccess != null) {
+            List<String> realmRoles = (List<String>) realmAccess.getOrDefault("roles", Collections.emptyList());
+            realmRoles.stream()
+                    .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
+                    .forEach(authorities::add);
         }
 
-        Map<String, Object> account = (Map<String, Object>) resourceAccess.get("account");
-        List<String> roles = (List<String>) account.getOrDefault("roles", Collections.emptyList());
+        // Extract client roles from resource_access
+        Map<String, Object> resourceAccess = jwt.getClaim("resource_access");
+        if (resourceAccess != null) {
+            resourceAccess.forEach((clientId, clientRoles) -> {
+                Map<String, Object> clientData = (Map<String, Object>) clientRoles;
+                List<String> roles = (List<String>) clientData.getOrDefault("roles", Collections.emptyList());
+                roles.stream()
+                        .map(role -> new SimpleGrantedAuthority("ROLE_" + role.replace("-", "_")))
+                        .forEach(authorities::add);
+            });
+        }
 
-        return roles.stream()
-                .map(role -> new SimpleGrantedAuthority("ROLE_" + role.replace("-", "_")))
-                .collect(toSet());
+        return authorities;
     }
 }

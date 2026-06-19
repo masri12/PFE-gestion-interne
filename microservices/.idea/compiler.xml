@@ -16,14 +16,23 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/unknown/lombok-unknown.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.36/lombok-1.18.36.jar" />
         </processorPath>
-        <module name="client" />
         <module name="Routine" />
         <module name="REUNION" />
         <module name="Interventions" />
         <module name="USERS" />
         <module name="notifications" />
+      </profile>
+      <profile name="Annotation profile for projectmanager" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
+        </processorPath>
+        <module name="client" />
+        <module name="projectmanager" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
@@ -51,6 +60,7 @@
       <module name="discovery" options="-parameters" />
       <module name="getaway" options="-parameters" />
       <module name="notifications" options="-parameters" />
+      <module name="projectmanager" options="-parameters" />
       <module name="reunions" options="-parameters" />
     </option>
   </component>

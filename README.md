@@ -1,4 +1,4 @@
-# monorepo-project
+# gpro
 
 
 
@@ -15,14 +15,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin https://gitlab.com/mrabetsaber311/monorepo-project.git
+git remote add origin https://gitlab.com/brahemfatma27/gpro.git
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-* [Set up project integrations](https://gitlab.com/mrabetsaber311/monorepo-project/-/settings/integrations)
+* [Set up project integrations](https://gitlab.com/brahemfatma27/gpro/-/settings/integrations)
 
 ## Collaborate with your team
 

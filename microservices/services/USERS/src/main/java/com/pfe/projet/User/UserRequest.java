@@ -16,7 +16,6 @@ public record UserRequest(
 
         @Email(message = "User email is not a valid email adress")
         String email,
-        @NotNull(message = "User password is required")
         String motDePasse,
 
         Role role,

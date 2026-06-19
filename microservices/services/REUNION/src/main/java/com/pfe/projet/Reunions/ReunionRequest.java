@@ -1,10 +1,12 @@
 package com.pfe.projet.Reunions;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.NotNull;
 
 import java.util.Date;
 import java.util.List;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public record ReunionRequest(
         Long id,
         @NotNull(message = "Reunion title is required") String titre,

@@ -1,29 +1,13 @@
 package com.pfe.projet.exception;
 
-import lombok.EqualsAndHashCode;
-
-@EqualsAndHashCode(callSuper = true)
-
-
-
+// CORRECTION : message corrigé "Reunion not found" → "Routine not found" (copier-coller bug)
 public class RoutineNotFoundException extends RuntimeException {
-    private final String msg;
 
     public RoutineNotFoundException() {
-        super("Reunion not found");
-        this.msg = "Reunion not found";
+        super("Routine introuvable");
     }
 
-    public RoutineNotFoundException(String msg) {
-        super(msg);
-        this.msg = msg;
+    public RoutineNotFoundException(String message) {
+        super(message);
     }
-
-
-    public String getMsg() {
-        return msg;
-    }
-
-
-
 }

@@ -1,50 +1,46 @@
 package com.pfe.projet.Reunions;
 
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
 
-@Service
+// CORRECTION : @Component est correct pour un mapper, pas @Service
+@Component
 public class ReunionMapper {
 
     public Reunion toReunion(ReunionRequest request) {
         if (request == null) {
             return null;
         }
-
-        List<Long> userIds = request.userIds() != null ? request.userIds().stream().collect(Collectors.toList()) : null;
-
-        return new Reunion(
-                request.id(),
-                request.titre(),
-                request.description(),
-                request.date(),
-                request.heure(),
-                request.lieu(),
-                request.pv(),
-                request.documents(),
-                userIds,
-                request.type(),
-                request.clientId(),
-                request.dateFin(),
-                request.heureFin(),
-                request.dureePrevue(),
-                request.dureeReelle(),
-                request.actionMiseEnPlace(),
-                request.descriptionAction(), // Ajouté ici
-                request.dateAction(),
-                request.responsableActionId(),
-                request.clotureAction(),
-                request.dateCloture()
-        );
+        return Reunion.builder()
+                .id(request.id())
+                .titre(request.titre())
+                .description(request.description())
+                .date(request.date())
+                .heure(request.heure())
+                .lieu(request.lieu())
+                .pv(request.pv())
+                .documents(request.documents())
+                .userIds(request.userIds() != null ? new ArrayList<>(request.userIds()) : null)
+                .type(request.type())
+                .clientId(request.clientId())
+                .dateFin(request.dateFin())
+                .heureFin(request.heureFin())
+                .dureePrevue(request.dureePrevue())
+                .dureeReelle(request.dureeReelle())
+                .actionMiseEnPlace(request.actionMiseEnPlace())
+                .descriptionAction(request.descriptionAction())
+                .dateAction(request.dateAction())
+                .responsableActionId(request.responsableActionId())
+                .clotureAction(request.clotureAction())
+                .dateCloture(request.dateCloture())
+                .build();
     }
 
     public ReunionResponse fromReunion(Reunion reunion) {
         if (reunion == null) {
             return null;
         }
-
         return new ReunionResponse(
                 reunion.getId(),
                 reunion.getTitre(),
@@ -62,7 +58,7 @@ public class ReunionMapper {
                 reunion.getDureePrevue(),
                 reunion.getDureeReelle(),
                 reunion.getActionMiseEnPlace(),
-                reunion.getDescriptionAction(), // Ajouté ici
+                reunion.getDescriptionAction(),
                 reunion.getDateAction(),
                 reunion.getResponsableActionId(),
                 reunion.getClotureAction(),

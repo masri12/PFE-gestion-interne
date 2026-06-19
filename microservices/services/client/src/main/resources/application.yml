@@ -5,30 +5,40 @@ spring:
       allowed-methods: GET, POST, PUT, DELETE, OPTIONS
       allowed-headers: "*"
       allow-credentials: true
+
   datasource:
-    url: jdbc:mysql://localhost:3306/clients?serverTimezone=UTC
+    url: jdbc:mysql://localhost:3307/clients?serverTimezone=UTC&createDatabaseIfNotExist=true
     username: root
-    password: ""
+    password: root_password
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       maximum-pool-size: 10
+
   jpa:
     hibernate:
       ddl-auto: update
     properties:
-      hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
   application:
     name: client-service
-  config:
-    import: optional:configserver:http://config-server:8888
+
+  cloud:
+    config:
+      enabled: false
 
 eureka:
   instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    hostname: localhost
     lease-renewal-interval-in-seconds: 10
     lease-expiration-duration-in-seconds: 30
+
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: http://localhost:8070/eureka/
 
 server:
   port: 8020

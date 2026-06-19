@@ -1,50 +1,108 @@
 spring:
   main:
     web-application-type: reactive
+
+  application:
+    name: gateway-service
+
+  codec:
+    max-in-memory-size: 20MB
+
   cloud:
+    config:
+      enabled: false
+
+    loadbalancer:
+      cache:
+        ttl: 60s
+
     gateway:
       discovery:
         locator:
           enabled: true
+          lower-case-service-id: true
+
+      default-filters:
+        - name: Retry
+          args:
+            retries: 2
+            statuses: SERVICE_UNAVAILABLE
+            methods: GET,HEAD
+            backoff:
+              firstBackoff: 50ms
+              maxBackoff: 500ms
+              factor: 2
+              basedOnPreviousValue: false
+
       routes:
-        - id: USERS-service
-          uri: lb://USERS-service
-          predicates:
-            - Path=/api/v1/Users/**
-
-        - id: Routine-service
-          uri: lb://Routine-service
-          predicates:
-            - Path=/api/v1/Routines/**
-
-        - id: reunions-service
-          uri: lb://reunions-service
-          predicates:
-            - Path=/api/v1/Reunions/**
-
-        - id: Interventions-service
-          uri: lb://Interventions-service
-          predicates:
-            - Path=/api/v1/Interventions/**
-
-        - id: Notification-service
-          uri: lb://Notification-service
+        - id: notification-service
+          uri: lb://NOTIFICATION-SERVICE
           predicates:
             - Path=/api/v1/Notifications/**
 
+        - id: user-service
+          uri: lb://USERS-SERVICE
+          predicates:
+            - Path=/api/v1/Users/**
+
+        - id: reunions-service
+          uri: lb://REUNIONS-SERVICE
+          predicates:
+            - Path=/api/v1/Reunions/**
+
+        - id: interventions-service
+          uri: lb://INTERVENTIONS-SERVICE
+          predicates:
+            - Path=/api/v1/Interventions/**
+
+        - id: routine-service
+          uri: lb://ROUTINE-SERVICE
+          predicates:
+            - Path=/api/v1/Routines/**
+
         - id: client-service
-          uri: lb://client-service
+          uri: lb://CLIENT-SERVICE
           predicates:
             - Path=/api/v1/Client/**
 
-  config:
-    import: optional:configserver:http://config-server:8888
+        - id: projectmanager-projects
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/v1/Projects/**
 
-  application:
-    name: getaway-service
+        - id: projectmanager-taches
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/v1/Taches/**
+
+        - id: projectmanager-integrations
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/v1/Integrations/**
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9098/realms/micro-services
+
 server:
   port: 8222
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8070/eureka/
+    registry-fetch-interval-seconds: 5
+    initial-instance-info-replication-interval-seconds: 5
+
 management:
   tracing:
     sampling:
       probability: 1.0
+
+# true  = sécurité JWT activée (roles enforced) — PRODUCTION / TEST avec Keycloak
+# false = tous les endpoints ouverts — développement sans Keycloak
+app:
+  security:
+    enabled: true

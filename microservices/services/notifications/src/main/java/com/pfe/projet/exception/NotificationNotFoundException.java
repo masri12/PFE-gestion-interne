@@ -1,29 +1,13 @@
 package com.pfe.projet.exception;
 
-import lombok.EqualsAndHashCode;
-
-@EqualsAndHashCode(callSuper = true)
-
-
-
+// CORRECTIONS : champ msg redondant supprimé, message default corrigé ("User not found" → "Notification introuvable")
 public class NotificationNotFoundException extends RuntimeException {
-    private final String msg;
 
     public NotificationNotFoundException() {
-        super("User not found");
-        this.msg = "User not found";
+        super("Notification introuvable");
     }
 
-    public NotificationNotFoundException(String msg) {
-        super(msg);
-        this.msg = msg;
+    public NotificationNotFoundException(String message) {
+        super(message);
     }
-
-
-    public String getMsg() {
-        return msg;
-    }
-
-
-
 }

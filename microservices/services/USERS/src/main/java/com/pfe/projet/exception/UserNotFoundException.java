@@ -1,29 +1,12 @@
 package com.pfe.projet.exception;
 
-import lombok.*;
-
-@EqualsAndHashCode(callSuper = true)
-
-
-
 public class UserNotFoundException extends RuntimeException {
-    private final String msg;
 
     public UserNotFoundException() {
-        super("User not found");
-        this.msg = "User not found";
+        super("Utilisateur introuvable");
     }
 
-    public UserNotFoundException(String msg) {
-        super(msg);
-        this.msg = msg;
+    public UserNotFoundException(String message) {
+        super(message);
     }
-
-
-    public String getMsg() {
-        return msg;
-    }
-
-
-
 }

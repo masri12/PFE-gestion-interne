@@ -1,10 +1,17 @@
 package com.pfe.projet.Intervention;
 
 import jakarta.persistence.*;
+import lombok.*;
+
 import java.util.Date;
 import java.util.List;
 
 @Entity
+@Table(name = "intervention")
+@Getter
+@Setter
+@Builder
+
 public class Interventions {
 
     @Id
@@ -22,6 +29,7 @@ public class Interventions {
     private String actionsMiseEnPlace;
 
     @Enumerated(EnumType.STRING)
+    @Column(columnDefinition = "VARCHAR(20)")
     private StatutIntervention statut;
     @Enumerated(EnumType.STRING)
     private TypeIntervention typeIntervention;

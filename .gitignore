@@ -1,0 +1,7 @@
+target/ 
+venv/ 
+.mvn/ 
+logs/ 
+node_modules/ 
+*.pyc 
+__pycache__/

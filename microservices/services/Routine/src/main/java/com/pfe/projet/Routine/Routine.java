@@ -18,6 +18,10 @@ public class Routine {
     @Enumerated(EnumType.STRING)
     private StatutRoutine statut;
 
+    @Lob
+    @Column(columnDefinition = "LONGTEXT")
+    private String documents;
+
 
     public Routine() {}
 
@@ -35,6 +39,9 @@ public class Routine {
         this.projet = projet;
         this.statut = statut;
     }
+
+    public String getDocuments() { return documents; }
+    public void setDocuments(String documents) { this.documents = documents; }
     public Long getClientId() {
         return clientId;
     }

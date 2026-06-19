@@ -13,7 +13,8 @@ public record RoutineResponse(
         StatutRoutine statut,
         Long userId,
         UserResponse user,
-        Long clientId,       // Nouveau champ
-        String projet        // Nouveau champ
+        Long clientId,
+        String projet,
+        String documents
 ) {
 }

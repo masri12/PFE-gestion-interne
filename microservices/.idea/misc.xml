@@ -19,6 +19,7 @@
         <option value="$PROJECT_DIR$/services/notifications/pom.xml" />
         <option value="$PROJECT_DIR$/services/getaway/pom.xml" />
         <option value="$PROJECT_DIR$/services/client/pom.xml" />
+        <option value="$PROJECT_DIR$/services/projectmanager/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">

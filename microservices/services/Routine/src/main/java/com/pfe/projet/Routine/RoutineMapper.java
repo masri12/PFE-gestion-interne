@@ -49,8 +49,9 @@ public class RoutineMapper {
                 routine.getStatut(),
                 routine.getUserId(),
                 user,
-                routine.getClientId(),    // Nouveau champ
-                routine.getProjet()       // Nouveau champ
+                routine.getClientId(),
+                routine.getProjet(),
+                routine.getDocuments()
         );
     }
 }

@@ -1,6 +1,7 @@
 package com.pfe.projet.User;
 
 import com.opencsv.CSVWriter;
+import com.pfe.projet.keycloak.KeycloakUserDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,21 +17,19 @@ public class CsvExportService {
     private UserService userService;
 
     public byte[] exportUsersToCsv() throws IOException {
-        List<UserResponse> userResponses = userService.findAllUsers();
+        List<KeycloakUserDto> users = userService.findAllUsersFromKeycloak();
 
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         try (CSVWriter writer = new CSVWriter(
                 new OutputStreamWriter(byteArrayOutputStream))) {
-            writer.writeNext(new String[]{"ID", "Nom", "Prénom", "Email", "Mot de Passe", "Role"});
-            for (UserResponse userResponse : userResponses) {
+            writer.writeNext(new String[]{"ID", "Nom", "Prénom", "Email", "Role"});
+            for (KeycloakUserDto user : users) {
                 String[] row = {
-                        userResponse.getId().toString(),
-                        userResponse.getNom(),
-                        userResponse.getPrenom(),
-                        userResponse.getEmail(),
-                        userResponse.getMotDePasse(),
-                        userResponse.getRole(),
-
+                        user.keycloakId(),
+                        user.nom(),
+                        user.prenom(),
+                        user.email(),
+                        user.role() != null ? user.role() : ""
                 };
                 writer.writeNext(row);
             }
